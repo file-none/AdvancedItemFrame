@@ -1,0 +1,10 @@
+name: AdvancedItemFrame
+description: $description
+version: '${version}'
+
+main: io.github.file_none.advancedItemFrame.AdvancedItemFrame
+api-version: '26.4'
+load: POSTWORLD
+
+authors: [ file-none ]
+website: https://github.com/file-none
