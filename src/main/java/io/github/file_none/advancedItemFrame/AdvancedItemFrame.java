@@ -1,6 +1,6 @@
 package io.github.file_none.advancedItemFrame;
 
-import io.github.file_none.advancedItemFrame.events.FrameInteractionListener;
+import io.github.file_none.advancedItemFrame.listeners.FrameInteractionListener;
 import org.bukkit.plugin.java.JavaPlugin;
 
 public final class AdvancedItemFrame extends JavaPlugin {

@@ -1,4 +1,6 @@
-package io.github.file_none.advancedItemFrame.events;
+package io.github.file_none.advancedItemFrame.listeners;
+import io.github.file_none.advancedItemFrame.interaction.FrameInteractionTypes;
+import org.bukkit.Material;
 import org.bukkit.entity.ItemFrame;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -10,12 +12,13 @@ import org.bukkit.inventory.ItemStack;
 public class FrameInteractionListener implements Listener {
     @EventHandler
     public void onPlayerInteractEntity(PlayerInteractEntityEvent event) {
+        if (!(event.getRightClicked() instanceof ItemFrame itemFrame)) return;
+
         Player player = event.getPlayer();
         EquipmentSlot hand = event.getHand();
         ItemStack item = player.getInventory().getItem(hand);
-        if (!(event.getRightClicked() instanceof ItemFrame itemFrame && player.isSneaking())) return;
+        Material material = item.getType();
 
-        String itemID = item.getType().toString();
-        player.sendMessage(itemID);
+        player.sendMessage(FrameInteractionTypes.extract(event).toString());
     }
 }
