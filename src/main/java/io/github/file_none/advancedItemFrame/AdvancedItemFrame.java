@@ -1,6 +1,6 @@
 package io.github.file_none.advancedItemFrame;
 
-import io.github.file_none.advancedItemFrame.listeners.FrameInteractionListener;
+import io.github.file_none.advancedItemFrame.listener.FrameInteractionListener;
 import org.bukkit.NamespacedKey;
 import org.bukkit.plugin.java.JavaPlugin;
 
