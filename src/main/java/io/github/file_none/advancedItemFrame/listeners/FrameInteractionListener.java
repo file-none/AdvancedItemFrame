@@ -1,5 +1,6 @@
 package io.github.file_none.advancedItemFrame.listeners;
 import io.github.file_none.advancedItemFrame.interaction.FrameInteractionTypes;
+import io.github.file_none.advancedItemFrame.state.ItemFrameStateExtractor;
 import org.bukkit.Material;
 import org.bukkit.entity.ItemFrame;
 import org.bukkit.entity.Player;
@@ -10,6 +11,9 @@ import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
 
 public class FrameInteractionListener implements Listener {
+
+    private static final ItemFrameStateExtractor stateExtractor = new ItemFrameStateExtractor();
+
     @EventHandler
     public void onPlayerInteractEntity(PlayerInteractEntityEvent event) {
         if (!(event.getRightClicked() instanceof ItemFrame itemFrame)) return;
@@ -20,5 +24,6 @@ public class FrameInteractionListener implements Listener {
         Material material = item.getType();
 
         player.sendMessage(FrameInteractionTypes.extract(event).toString());
+        player.sendMessage(stateExtractor.extract(itemFrame).toString());
     }
 }
