@@ -1,6 +1,7 @@
 package io.github.file_none.advancedItemFrame.state;
 
 import io.github.file_none.advancedItemFrame.AdvancedItemFrame;
+import io.github.file_none.advancedItemFrame.modificator.ItemFrameModificator;
 import org.bukkit.Location;
 import org.bukkit.Rotation;
 import org.bukkit.block.BlockFace;
@@ -13,15 +14,15 @@ public class ItemFrameStateConsumer {
 
     private final ItemFrameStateExtractor extractor;
 
-    public ItemFrameStateConsumer() {
-        this.extractor = new ItemFrameStateExtractor();
+    public ItemFrameStateConsumer(ItemFrameStateExtractor extractor) {
+        this.extractor = extractor;
     }
 
-    public boolean consume(ItemFrameState state, ItemFrame frame) {
-           ItemFrameState initialState = extractor.extract(frame);
-           if (initialState.equals(state)) return false;
+    public boolean consume(int state, ItemFrame frame) {
+           int initialState = extractor.extract(frame);
+           if (initialState == state) return false;
 
-           if (initialState.glow() ^ state.glow()) {
+           if ((initialState ^ state & ItemFrameModificator.GLOW) != 0) {
                ItemStack item = frame.getItem();
                boolean visible = frame.isVisible();
                PersistentDataContainer persistentDataContainer = frame.getPersistentDataContainer();
@@ -31,15 +32,15 @@ public class ItemFrameStateConsumer {
 
            }
 
-           if (initialState.visible() ^ state.visible()) {
-               frame.setVisible(state.visible());
+           if ((initialState ^ state & ItemFrameModificator.VISIBLE) != 0) {
+               frame.setVisible((state & ItemFrameModificator.VISIBLE) != 0);
            }
 
-           if (initialState.lock() ^ state.lock()) {
+           if ((initialState ^ state & ItemFrameModificator.LOCK) != 0) {
                frame.getPersistentDataContainer().set(
                        AdvancedItemFrame.ITEM_FRAME_LOCK,
                        PersistentDataType.BOOLEAN,
-                       state.lock()
+                       (state & ItemFrameModificator.LOCK) != 0
                );
            }
 

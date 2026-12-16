@@ -1,4 +1,4 @@
-package io.github.file_none.advancedItemFrame.listeners;
+package io.github.file_none.advancedItemFrame.listener;
 import io.github.file_none.advancedItemFrame.interaction.FrameInteractionTypes;
 import io.github.file_none.advancedItemFrame.state.ItemFrameStateExtractor;
 import org.bukkit.Material;
@@ -24,6 +24,6 @@ public class FrameInteractionListener implements Listener {
         Material material = item.getType();
 
         player.sendMessage(FrameInteractionTypes.extract(event).toString());
-        player.sendMessage(stateExtractor.extract(itemFrame).toString());
+        player.sendMessage(String.valueOf(stateExtractor.extract(itemFrame)));
     }
 }
