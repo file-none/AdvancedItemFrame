@@ -17,6 +17,14 @@ public class ItemFrameModificator {
         return modificatorType.apply(initialState, bitMask);
     }
 
+    public Types getModificatorType() {
+        return modificatorType;
+    }
+
+    public int getBitMask() {
+        return bitMask;
+    }
+
     public enum Types {
         APPLY {
             @Override

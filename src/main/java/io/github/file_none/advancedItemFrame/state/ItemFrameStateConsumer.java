@@ -21,7 +21,7 @@ public class ItemFrameStateConsumer {
     public boolean consume(int state, ItemFrame frame) {
            int initialState = extractor.extract(frame);
            if (initialState == state) return false;
-
+            /*
            if ((initialState ^ state & ItemFrameModificator.GLOW) != 0) {
                ItemStack item = frame.getItem();
                boolean visible = frame.isVisible();
@@ -31,7 +31,7 @@ public class ItemFrameStateConsumer {
                Location location = frame.getLocation();
 
            }
-
+            */
            if ((initialState ^ state & ItemFrameModificator.VISIBLE) != 0) {
                frame.setVisible((state & ItemFrameModificator.VISIBLE) != 0);
            }
