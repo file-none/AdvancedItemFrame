@@ -3,12 +3,14 @@ package io.github.file_none.advancedItemFrame.data;
 import io.github.file_none.advancedItemFrame.AdvancedItemFrame;
 import org.bukkit.Location;
 import org.bukkit.Rotation;
+import org.bukkit.World;
 import org.bukkit.block.BlockFace;
 import org.bukkit.entity.ItemFrame;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.persistence.PersistentDataType;
 
 public record ItemFrameData(
+        World world,
         boolean visible,
         boolean lock,
         ItemStack item,
@@ -18,6 +20,7 @@ public record ItemFrameData(
 ) {
     public static ItemFrameData extract(ItemFrame itemFrame) {
         return new ItemFrameData(
+                itemFrame.getWorld(),
                 itemFrame.isVisible(),
                 itemFrame.getPersistentDataContainer().getOrDefault(
                         AdvancedItemFrame.ITEM_FRAME_LOCK,

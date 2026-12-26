@@ -23,7 +23,7 @@ public class ItemFrameStateConsumer {
                Class<? extends ItemFrame> frameClass = ((state & ItemFrameModificator.GLOW) != 0) ? GlowItemFrame.class : ItemFrame.class;
                ItemFrameData frameData = ItemFrameData.extract(frame);
                frame.remove();
-               frame = frame.getWorld().spawn(frameData.location(), frameClass, frameData::consume);
+               frame = frameData.world().spawn(frameData.location(), frameClass, frameData::consume);
            }
 
            if (((initialState ^ state) & ItemFrameModificator.VISIBLE) != 0) {
