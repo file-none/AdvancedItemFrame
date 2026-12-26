@@ -2,8 +2,7 @@ package io.github.file_none.advancedItemFrame.listener;
 import io.github.file_none.advancedItemFrame.interaction.FrameInteractionTypes;
 import io.github.file_none.advancedItemFrame.modificator.ItemFrameModificator;
 import io.github.file_none.advancedItemFrame.modificator.ToolModificatorMap;
-import io.github.file_none.advancedItemFrame.state.ItemFrameStateConsumer;
-import io.github.file_none.advancedItemFrame.state.ItemFrameStateExtractor;
+import io.github.file_none.advancedItemFrame.state.ItemFrameStateCodec;
 import org.bukkit.Material;
 import org.bukkit.Tag;
 import org.bukkit.entity.ItemFrame;
@@ -15,8 +14,7 @@ import org.bukkit.event.player.PlayerInteractEntityEvent;
 
 public class FrameInteractionListener implements Listener {
 
-    private static final ItemFrameStateExtractor stateExtractor = new ItemFrameStateExtractor();
-    private static final ItemFrameStateConsumer stateConsumer = new ItemFrameStateConsumer(stateExtractor);
+    private static final ItemFrameStateCodec itemFrameStateCodec = new ItemFrameStateCodec();
 
     private static final ToolModificatorMap TOOL_MAP = new ToolModificatorMap();
 
@@ -45,10 +43,10 @@ public class FrameInteractionListener implements Listener {
         FrameInteractionTypes interactionType = FrameInteractionTypes.extract(event, TOOL_MAP);
         Player player = event.getPlayer();
         Material material = player.getInventory().getItem(event.getHand()).getType();
-        int oldFrameState = stateExtractor.extract(itemFrame);
+        int oldFrameState = itemFrameStateCodec.extract(itemFrame);
         int newFrameState = oldFrameState;
         int bitMask = 0;
-        
+
         /*
         String msg = """
                 ItemFrame: %s
@@ -68,7 +66,7 @@ public class FrameInteractionListener implements Listener {
 
                 if ((oldFrameState & ItemFrameModificator.LOCK) == 0 || (bitMask == ItemFrameModificator.LOCK)) {
                     newFrameState = modificator.apply(oldFrameState);
-                    stateConsumer.consume(newFrameState, itemFrame);
+                    itemFrameStateCodec.apply(itemFrame, newFrameState);
                 }
             }
             case ROTATE -> {
