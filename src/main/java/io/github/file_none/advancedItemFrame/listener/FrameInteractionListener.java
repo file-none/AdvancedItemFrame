@@ -48,9 +48,8 @@ public class FrameInteractionListener implements Listener {
         int oldFrameState = stateExtractor.extract(itemFrame);
         int newFrameState = oldFrameState;
         int bitMask = 0;
-
-        player.sendMessage("Stage is %d".formatted(0));
-
+        
+        /*
         String msg = """
                 ItemFrame: %s
                 InteractionType: %s
@@ -58,7 +57,7 @@ public class FrameInteractionListener implements Listener {
                 BitMask(gvl): %s
                 NewState(gvl): %s
                 """;
-
+        */
 
         switch (interactionType) {
             case TOOL -> {
@@ -77,6 +76,7 @@ public class FrameInteractionListener implements Listener {
                     event.setCancelled(true);
             }
         }
+
         /*
         player.sendMessage(msg.formatted(
                 itemFrame.getUniqueId(),
@@ -84,7 +84,8 @@ public class FrameInteractionListener implements Listener {
                 intToBitString(oldFrameState),
                 intToBitString(bitMask),
                 intToBitString(newFrameState)
-        ));*/
+        ));
+        */
     }
 
     private static String intToBitString(int a) {
