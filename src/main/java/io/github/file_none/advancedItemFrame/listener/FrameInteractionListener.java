@@ -67,15 +67,12 @@ public class FrameInteractionListener implements Listener {
                 ItemFrameModificator modificator = TOOL_MAP.get(material);
                 bitMask = modificator.getBitMask();
 
-                boolean hasChange = false;
-
                 if ((oldFrameState & ItemFrameModificator.LOCK) == 0 || (bitMask == ItemFrameModificator.LOCK)) {
                     newFrameState = modificator.apply(oldFrameState);
-                    hasChange = itemFrameStateCodec.apply(itemFrame, newFrameState);
-                }
 
-                if (hasChange) {
-                    ItemUtils.itemDamageOrRemove(item, player);
+                    if (itemFrameStateCodec.apply(itemFrame, newFrameState)) {
+                        ItemUtils.damageOrSubtract(item, player);
+                    }
                 }
             }
             case ROTATE -> {

@@ -11,7 +11,7 @@ public abstract class ItemUtils {
         return itemMeta instanceof Damageable damageable && damageable.hasMaxDamage();
     }
 
-    public static void itemDamageOrRemove(ItemStack item, LivingEntity livingEntity) {
+    public static void damageOrSubtract(ItemStack item, LivingEntity livingEntity) {
         if (ItemUtils.isDamagable(item))
             item.damage(1, livingEntity);
         else
