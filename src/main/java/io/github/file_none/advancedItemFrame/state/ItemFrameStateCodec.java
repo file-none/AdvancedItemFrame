@@ -53,4 +53,8 @@ public class ItemFrameStateCodec {
 
         return true;
     }
+
+    public static boolean hasFlag(int state, int mask) {
+        return (state & mask) != 0;
+    }
 }

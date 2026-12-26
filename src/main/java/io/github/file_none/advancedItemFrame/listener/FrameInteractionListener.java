@@ -3,6 +3,7 @@ import io.github.file_none.advancedItemFrame.interaction.FrameInteractionTypes;
 import io.github.file_none.advancedItemFrame.modificator.ItemFrameModificator;
 import io.github.file_none.advancedItemFrame.modificator.ToolModificatorMap;
 import io.github.file_none.advancedItemFrame.state.ItemFrameStateCodec;
+import io.github.file_none.advancedItemFrame.utils.ItemUtils;
 import org.bukkit.Material;
 import org.bukkit.Tag;
 import org.bukkit.entity.ItemFrame;
@@ -11,6 +12,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerInteractEntityEvent;
+import org.bukkit.inventory.ItemStack;
 
 public class FrameInteractionListener implements Listener {
 
@@ -42,10 +44,11 @@ public class FrameInteractionListener implements Listener {
 
         FrameInteractionTypes interactionType = FrameInteractionTypes.extract(event, TOOL_MAP);
         Player player = event.getPlayer();
-        Material material = player.getInventory().getItem(event.getHand()).getType();
+        ItemStack item = player.getInventory().getItem(event.getHand());
+        Material material = item.getType();
         int oldFrameState = itemFrameStateCodec.extract(itemFrame);
         int newFrameState = oldFrameState;
-        int bitMask = 0;
+        int bitMask;
 
         /*
         String msg = """
@@ -64,9 +67,15 @@ public class FrameInteractionListener implements Listener {
                 ItemFrameModificator modificator = TOOL_MAP.get(material);
                 bitMask = modificator.getBitMask();
 
+                boolean hasChange = false;
+
                 if ((oldFrameState & ItemFrameModificator.LOCK) == 0 || (bitMask == ItemFrameModificator.LOCK)) {
                     newFrameState = modificator.apply(oldFrameState);
-                    itemFrameStateCodec.apply(itemFrame, newFrameState);
+                    hasChange = itemFrameStateCodec.apply(itemFrame, newFrameState);
+                }
+
+                if (hasChange) {
+                    ItemUtils.itemDamageOrRemove(item, player);
                 }
             }
             case ROTATE -> {
