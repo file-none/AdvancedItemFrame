@@ -4,6 +4,7 @@ import io.github.file_none.advancedItemFrame.modificator.ItemFrameModificator;
 import io.github.file_none.advancedItemFrame.modificator.ToolModificatorMap;
 import io.github.file_none.advancedItemFrame.state.ItemFrameStateCodec;
 import io.github.file_none.advancedItemFrame.utils.ItemUtils;
+import org.bukkit.GameMode;
 import org.bukkit.Material;
 import org.bukkit.Tag;
 import org.bukkit.entity.ItemFrame;
@@ -14,11 +15,17 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerInteractEntityEvent;
 import org.bukkit.inventory.ItemStack;
 
+import java.util.EnumSet;
+
 public class FrameInteractionListener implements Listener {
 
     private static final ItemFrameStateCodec itemFrameStateCodec = new ItemFrameStateCodec();
 
     private static final ToolModificatorMap TOOL_MAP = new ToolModificatorMap();
+
+    private static final EnumSet<GameMode> creativeModSet = EnumSet.of(
+            GameMode.CREATIVE, GameMode.SPECTATOR
+    );
 
     static {
         TOOL_MAP.put(Material.SHEARS,
@@ -71,7 +78,8 @@ public class FrameInteractionListener implements Listener {
                     newFrameState = modificator.apply(oldFrameState);
 
                     if (itemFrameStateCodec.apply(itemFrame, newFrameState)) {
-                        ItemUtils.damageOrSubtract(item, player);
+                        if (!(creativeModSet.contains(player.getGameMode())))
+                            ItemUtils.damageOrSubtract(item, player);
                     }
                 }
             }
