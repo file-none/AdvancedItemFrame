@@ -1,4 +1,4 @@
-package io.github.file_none.advancedItemFrame.modificator;
+package io.github.file_none.advancedItemFrame.listener.interaction.tool.modificator;
 
 import org.bukkit.Material;
 import org.bukkit.Tag;

@@ -1,12 +1,10 @@
-package io.github.file_none.advancedItemFrame.interaction;
+package io.github.file_none.advancedItemFrame.listener.interaction;
 
-import io.github.file_none.advancedItemFrame.modificator.ToolModificatorMap;
+import io.github.file_none.advancedItemFrame.listener.interaction.tool.modificator.ToolModificatorMap;
 import org.bukkit.Material;
 import org.bukkit.entity.ItemFrame;
 import org.bukkit.entity.Player;
 import org.bukkit.event.player.PlayerInteractEntityEvent;
-
-import java.util.HashSet;
 
 public enum FrameInteractionTypes {
     TOOL,

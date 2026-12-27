@@ -1,8 +1,8 @@
-package io.github.file_none.advancedItemFrame.state;
+package io.github.file_none.advancedItemFrame.listener.interaction.tool.state;
 
 import io.github.file_none.advancedItemFrame.AdvancedItemFrame;
-import io.github.file_none.advancedItemFrame.data.ItemFrameData;
-import io.github.file_none.advancedItemFrame.modificator.ItemFrameModificator;
+import io.github.file_none.advancedItemFrame.listener.interaction.tool.modificator.data.ItemFrameData;
+import io.github.file_none.advancedItemFrame.listener.interaction.tool.modificator.ItemFrameModificator;
 import org.bukkit.entity.GlowItemFrame;
 import org.bukkit.entity.ItemFrame;
 import org.bukkit.persistence.PersistentDataType;

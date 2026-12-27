@@ -1,8 +1,8 @@
 package io.github.file_none.advancedItemFrame.listener;
-import io.github.file_none.advancedItemFrame.interaction.FrameInteractionTypes;
-import io.github.file_none.advancedItemFrame.modificator.ItemFrameModificator;
-import io.github.file_none.advancedItemFrame.modificator.ToolModificatorMap;
-import io.github.file_none.advancedItemFrame.state.ItemFrameStateCodec;
+import io.github.file_none.advancedItemFrame.listener.interaction.FrameInteractionTypes;
+import io.github.file_none.advancedItemFrame.listener.interaction.tool.modificator.ItemFrameModificator;
+import io.github.file_none.advancedItemFrame.listener.interaction.tool.modificator.ToolModificatorMap;
+import io.github.file_none.advancedItemFrame.listener.interaction.tool.state.ItemFrameStateCodec;
 import io.github.file_none.advancedItemFrame.utils.ItemUtils;
 import org.bukkit.GameMode;
 import org.bukkit.Material;

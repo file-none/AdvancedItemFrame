@@ -1,4 +1,4 @@
-package io.github.file_none.advancedItemFrame.data;
+package io.github.file_none.advancedItemFrame.listener.interaction.tool.modificator.data;
 
 import io.github.file_none.advancedItemFrame.AdvancedItemFrame;
 import org.bukkit.Location;

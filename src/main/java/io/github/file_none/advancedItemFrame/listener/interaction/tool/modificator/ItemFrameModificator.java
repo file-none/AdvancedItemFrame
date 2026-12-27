@@ -1,4 +1,4 @@
-package io.github.file_none.advancedItemFrame.modificator;
+package io.github.file_none.advancedItemFrame.listener.interaction.tool.modificator;
 
 public class ItemFrameModificator {
     public static final int GLOW = 1;
