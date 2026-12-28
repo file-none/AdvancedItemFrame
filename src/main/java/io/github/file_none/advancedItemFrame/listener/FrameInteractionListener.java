@@ -1,7 +1,8 @@
 package io.github.file_none.advancedItemFrame.listener;
 import io.github.file_none.advancedItemFrame.listener.interaction.FrameInteractionTypes;
+import io.github.file_none.advancedItemFrame.listener.interaction.tool.HashToolMap;
+import io.github.file_none.advancedItemFrame.listener.interaction.tool.effect.ToolEffect;
 import io.github.file_none.advancedItemFrame.listener.interaction.tool.modificator.ItemFrameModificator;
-import io.github.file_none.advancedItemFrame.listener.interaction.tool.modificator.ToolModificatorMap;
 import io.github.file_none.advancedItemFrame.listener.interaction.tool.state.ItemFrameStateCodec;
 import io.github.file_none.advancedItemFrame.utils.ItemUtils;
 import org.bukkit.GameMode;
@@ -21,26 +22,27 @@ public class FrameInteractionListener implements Listener {
 
     private static final ItemFrameStateCodec itemFrameStateCodec = new ItemFrameStateCodec();
 
-    private static final ToolModificatorMap TOOL_MAP = new ToolModificatorMap();
+    private static final HashToolMap<ItemFrameModificator> TOOL_MODIFICATOR_MAP = new HashToolMap<>();
+    private static final HashToolMap<ToolEffect> TOOL_EFFECT_MAP = new HashToolMap<>();
 
     private static final EnumSet<GameMode> creativeModSet = EnumSet.of(
             GameMode.CREATIVE, GameMode.SPECTATOR
     );
 
     static {
-        TOOL_MAP.put(Material.SHEARS,
+        TOOL_MODIFICATOR_MAP.put(Material.SHEARS,
                 new ItemFrameModificator(ItemFrameModificator.VISIBLE, ItemFrameModificator.Types.SWITCH)
                 );
-        TOOL_MAP.put(Material.GLOW_INK_SAC,
+        TOOL_MODIFICATOR_MAP.put(Material.GLOW_INK_SAC,
                 new ItemFrameModificator(ItemFrameModificator.GLOW, ItemFrameModificator.Types.APPLY)
         );
-        TOOL_MAP.put(Material.INK_SAC,
+        TOOL_MODIFICATOR_MAP.put(Material.INK_SAC,
                 new ItemFrameModificator(ItemFrameModificator.GLOW, ItemFrameModificator.Types.DENY)
         );
-        TOOL_MAP.put(Material.HONEYCOMB,
+        TOOL_MODIFICATOR_MAP.put(Material.HONEYCOMB,
                 new ItemFrameModificator(ItemFrameModificator.LOCK, ItemFrameModificator.Types.APPLY)
         );
-        TOOL_MAP.put(Tag.ITEMS_AXES,
+        TOOL_MODIFICATOR_MAP.put(Tag.ITEMS_AXES,
                 new ItemFrameModificator(ItemFrameModificator.LOCK, ItemFrameModificator.Types.DENY)
         );
     }
@@ -49,7 +51,7 @@ public class FrameInteractionListener implements Listener {
     public void onPlayerInteractEntity(PlayerInteractEntityEvent event) {
         if (!(event.getRightClicked() instanceof ItemFrame itemFrame)) return;
 
-        FrameInteractionTypes interactionType = FrameInteractionTypes.extract(event, TOOL_MAP);
+        FrameInteractionTypes interactionType = FrameInteractionTypes.extract(event, TOOL_MODIFICATOR_MAP);
         Player player = event.getPlayer();
         ItemStack item = player.getInventory().getItem(event.getHand());
         Material material = item.getType();
@@ -71,7 +73,7 @@ public class FrameInteractionListener implements Listener {
             case TOOL -> {
                 event.setCancelled(true);
 
-                ItemFrameModificator modificator = TOOL_MAP.get(material);
+                ItemFrameModificator modificator = TOOL_MODIFICATOR_MAP.get(material);
                 bitMask = modificator.getBitMask();
 
                 if ((oldFrameState & ItemFrameModificator.LOCK) == 0 || (bitMask == ItemFrameModificator.LOCK)) {

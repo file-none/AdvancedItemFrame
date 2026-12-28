@@ -1,6 +1,7 @@
 package io.github.file_none.advancedItemFrame.listener.interaction;
 
-import io.github.file_none.advancedItemFrame.listener.interaction.tool.modificator.ToolModificatorMap;
+import io.github.file_none.advancedItemFrame.listener.interaction.tool.HashToolMap;
+import io.github.file_none.advancedItemFrame.listener.interaction.tool.modificator.ItemFrameModificator;
 import org.bukkit.Material;
 import org.bukkit.entity.ItemFrame;
 import org.bukkit.entity.Player;
@@ -12,7 +13,7 @@ public enum FrameInteractionTypes {
     PLACE,
     ERROR;
 
-    public static FrameInteractionTypes extract(PlayerInteractEntityEvent e, ToolModificatorMap toolMap) {
+    public static FrameInteractionTypes extract(PlayerInteractEntityEvent e, HashToolMap<ItemFrameModificator> toolMap) {
         if (!(e.getRightClicked() instanceof ItemFrame frame))
             return ERROR;
 
