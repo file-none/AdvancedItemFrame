@@ -5,17 +5,19 @@ import org.bukkit.Sound;
 
 public record ToolEffect(
     Sound sound,
-    ParticleData particleData
+    ParticleData<Particle.DustOptions> particleData
 ) {
-    public record ParticleData(
+    public static final ToolEffect FAIL = new ToolEffect(
+            Sound.ENTITY_PLAYER_ATTACK_WEAK, null
+    );
+
+    public record ParticleData<T extends Particle.DustOptions>(
             Particle particle,
-            double x,
-            double y,
-            double z,
             double offsetX,
             double offsetY,
             double offsetZ,
             double speed,
-            int countParticles
+            int countParticles,
+            T data
     ) {}
 }

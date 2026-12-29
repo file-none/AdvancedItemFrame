@@ -2,12 +2,11 @@ package io.github.file_none.advancedItemFrame.listener;
 import io.github.file_none.advancedItemFrame.listener.interaction.FrameInteractionTypes;
 import io.github.file_none.advancedItemFrame.listener.interaction.tool.HashToolMap;
 import io.github.file_none.advancedItemFrame.listener.interaction.tool.effect.ToolEffect;
+import io.github.file_none.advancedItemFrame.listener.interaction.tool.effect.ToolEffectPlayer;
 import io.github.file_none.advancedItemFrame.listener.interaction.tool.modificator.ItemFrameModificator;
 import io.github.file_none.advancedItemFrame.listener.interaction.tool.state.ItemFrameStateCodec;
 import io.github.file_none.advancedItemFrame.utils.ItemUtils;
-import org.bukkit.GameMode;
-import org.bukkit.Material;
-import org.bukkit.Tag;
+import org.bukkit.*;
 import org.bukkit.entity.ItemFrame;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -33,17 +32,79 @@ public class FrameInteractionListener implements Listener {
         TOOL_MODIFICATOR_MAP.put(Material.SHEARS,
                 new ItemFrameModificator(ItemFrameModificator.VISIBLE, ItemFrameModificator.Types.SWITCH)
                 );
+        TOOL_EFFECT_MAP.put(Material.SHEARS,
+                    new ToolEffect(
+                            Sound.ITEM_BRUSH_BRUSHING_GRAVEL,
+                            new ToolEffect.ParticleData<>(
+                                    Particle.CLOUD,
+                                    .2, .2, .2,
+                                    .03,
+                                    7,
+                                    null
+                            )
+                    )
+                );
         TOOL_MODIFICATOR_MAP.put(Material.GLOW_INK_SAC,
                 new ItemFrameModificator(ItemFrameModificator.GLOW, ItemFrameModificator.Types.APPLY)
+        );
+        TOOL_EFFECT_MAP.put(Material.GLOW_INK_SAC,
+                new ToolEffect(
+                        Sound.ITEM_GLOW_INK_SAC_USE,
+                        new ToolEffect.ParticleData<>(
+                                Particle.GLOW,
+                                .2, .2, .2,
+                                .0,
+                                7,
+                                null
+                        )
+                )
         );
         TOOL_MODIFICATOR_MAP.put(Material.INK_SAC,
                 new ItemFrameModificator(ItemFrameModificator.GLOW, ItemFrameModificator.Types.DENY)
         );
+        TOOL_EFFECT_MAP.put(Material.INK_SAC,
+                new ToolEffect(
+                        Sound.ITEM_INK_SAC_USE,
+                        new ToolEffect.ParticleData<>(
+                                Particle.DUST.builder()
+                                        .color(Color.fromARGB(255, 25, 25, 51), 2F)
+                                        .particle(),
+                                .2, .2, .2,
+                                .0,
+                                7,
+                                new Particle.DustOptions(Color.fromARGB(255, 25, 25, 51), 2F)
+                        )
+                )
+        );
         TOOL_MODIFICATOR_MAP.put(Material.HONEYCOMB,
                 new ItemFrameModificator(ItemFrameModificator.LOCK, ItemFrameModificator.Types.APPLY)
         );
+        TOOL_EFFECT_MAP.put(Material.HONEYCOMB,
+                new ToolEffect(
+                        Sound.ITEM_HONEYCOMB_WAX_ON,
+                        new ToolEffect.ParticleData<>(
+                                Particle.WAX_ON,
+                                .2, .2, .2,
+                                .1,
+                                7,
+                                null
+                        )
+                )
+        );
         TOOL_MODIFICATOR_MAP.put(Tag.ITEMS_AXES,
                 new ItemFrameModificator(ItemFrameModificator.LOCK, ItemFrameModificator.Types.DENY)
+        );
+        TOOL_EFFECT_MAP.put(Tag.ITEMS_AXES,
+                new ToolEffect(
+                        Sound.ITEM_AXE_WAX_OFF,
+                        new ToolEffect.ParticleData<>(
+                                Particle.WAX_OFF,
+                                .2, .2, .2,
+                                .1,
+                                7,
+                                null
+                        )
+                )
         );
     }
 
@@ -72,6 +133,7 @@ public class FrameInteractionListener implements Listener {
         switch (interactionType) {
             case TOOL -> {
                 event.setCancelled(true);
+                boolean fail = true;
 
                 ItemFrameModificator modificator = TOOL_MODIFICATOR_MAP.get(material);
                 bitMask = modificator.getBitMask();
@@ -82,12 +144,29 @@ public class FrameInteractionListener implements Listener {
                     if (itemFrameStateCodec.apply(itemFrame, newFrameState)) {
                         if (!(creativeModSet.contains(player.getGameMode())))
                             ItemUtils.damageOrSubtract(item, player);
+
+                        if (TOOL_EFFECT_MAP.contains(material))
+                            ToolEffectPlayer.play(
+                                    TOOL_EFFECT_MAP.get(material),
+                                    itemFrame
+                            );
+                        fail = false;
                     }
                 }
+                if (fail)
+                    ToolEffectPlayer.play(
+                            ToolEffect.FAIL,
+                            itemFrame
+                    );
             }
             case ROTATE -> {
-                if ((oldFrameState & ItemFrameModificator.LOCK) != 0)
+                if ((oldFrameState & ItemFrameModificator.LOCK) != 0) {
                     event.setCancelled(true);
+                    ToolEffectPlayer.play(
+                            ToolEffect.FAIL,
+                            itemFrame
+                    );
+                }
             }
         }
 
